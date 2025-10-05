@@ -1,0 +1,13 @@
+name: imagegen
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - diffusers==0.24.0
+      - transformers==4.30.2
+      - torch
+      - pillow
+      - accelerate

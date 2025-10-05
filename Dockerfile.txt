@@ -1,0 +1,21 @@
+# Use official Miniconda3 image with Python 3.10
+FROM continuumio/miniconda3:latest
+
+# Create working directory
+WORKDIR /app
+
+# Copy environment file and source code
+COPY environment.yml ./
+COPY src/ ./src/
+COPY README.md ./
+
+# Remove CUDA-related dependencies from environment.yml before build
+RUN sed -i '/cuda/d' environment.yml && sed -i '/cudnn/d' environment.yml && sed -i '/triton/d' environment.yml && sed -i '/nccl/d' environment.yml && sed -i '/nvidia/d' environment.yml
+
+# Create and activate conda environment
+RUN conda env create -f environment.yml
+SHELL ["/bin/bash", "-c"]
+RUN echo "conda activate imagegen" > ~/.bashrc
+
+# Set entrypoint to use the conda environment
+ENTRYPOINT ["/bin/bash", "-c", "source activate imagegen && python src/generate_image.py"]
